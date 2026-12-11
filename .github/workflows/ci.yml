@@ -33,7 +33,7 @@ jobs:
       run:
         working-directory: kathflix/kathflix
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -54,18 +54,18 @@ jobs:
         working-directory: kathflix/kathflix
         run: npm ci
       - name: Instalar automacao
-        working-directory: automacao
+        working-directory: Automacao-API-main-main
         run: yarn install --frozen-lockfile
       - name: Instalar Chromium
-        working-directory: automacao
+        working-directory: Automacao-API-main-main
         run: npx playwright install --with-deps chromium
       - name: Rodar Testes e2e
-        working-directory: automacao
+        working-directory: Automacao-API-main-main
         run: npx playwright test --project=chromium
       - name: Publicar relatorio
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
-          path: automation/playwright-report/
+          path: Automacao-API-main-main/playwright-report/
           retention-days: 7
