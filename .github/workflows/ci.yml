@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - name: Instalar Kathflix
         working-directory: kathflix/kathflix
         run: npm ci
@@ -64,7 +64,7 @@ jobs:
         run: npx playwright test --project=chromium
       - name: Publicar relatorio
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: playwright-report
           path: Automacao-API-main-main/playwright-report/
